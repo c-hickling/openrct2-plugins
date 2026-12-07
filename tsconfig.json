@@ -1,6 +1,7 @@
 {
   "compilerOptions": {
-    "target": "ES2020",
+    "target": "ES5",
+    "lib": ["ES5"],
     "module": "ES2020",
     "moduleResolution": "bundler",
     "strict": true,

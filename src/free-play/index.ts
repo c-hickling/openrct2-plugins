@@ -50,7 +50,7 @@ export function unlockRides(): void {
   loadAllInstalled("ride");
   const research = park.research;
 
-  const knownKeys = new Set(
+  const knownKeys = keySet(
     [...research.inventedItems, ...research.uninventedItems]
       .filter(i => i.type === "ride")
       .map(i => `${(i as RideResearchItem).rideType}:${i.object}`)
@@ -59,7 +59,7 @@ export function unlockRides(): void {
   const extras: RideResearchItem[] = [];
   for (const obj of objectManager.getAllObjects("ride")) {
     for (const rideType of obj.rideType) {
-      if (!knownKeys.has(`${rideType}:${obj.index}`)) {
+      if (!knownKeys[`${rideType}:${obj.index}`]) {
         extras.push({ type: "ride", category: "gentle", rideType, object: obj.index });
       }
     }
@@ -80,14 +80,14 @@ export function unlockScenery(): void {
   for (const t of types) loadAllInstalled(t);
 
   const research = park.research;
-  const knownScenery = new Set(
+  const knownScenery = keySet(
     [...research.inventedItems, ...research.uninventedItems]
       .filter(i => i.type === "scenery")
       .map(i => i.object)
   );
 
   const extras: SceneryResearchItem[] = objectManager.getAllObjects("scenery_group")
-    .filter(o => !knownScenery.has(o.index))
+    .filter(o => !knownScenery[o.index])
     .map(o => ({ type: "scenery" as const, category: "scenery" as const, object: o.index }));
 
   research.inventedItems = [
@@ -99,6 +99,13 @@ export function unlockScenery(): void {
 }
 
 // --- Helpers ---
+
+// OpenRCT2's Duktape engine has no Set, so use a plain object as a lookup.
+function keySet(keys: (string | number)[]): { [key: string]: true } {
+  const result: { [key: string]: true } = {};
+  for (const key of keys) result[key] = true;
+  return result;
+}
 
 function loadAllInstalled(type: ObjectType): void {
   objectManager.load(
