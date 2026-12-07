@@ -12,9 +12,9 @@
   "devDependencies": {
     "@openrct2/types": "latest",
     "es-check": "^9.9.1",
-    "esbuild": "^0.25.0",
+    "esbuild": "^0.28.2",
     "openrct2-mocks": "^0.1.6",
-    "typescript": "^5.0.0",
-    "vitest": "^4.1.4"
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
   }
 }
