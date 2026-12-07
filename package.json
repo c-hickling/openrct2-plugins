@@ -6,10 +6,12 @@
     "build": "node build.mjs",
     "watch": "node build.mjs --watch",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "check:es5": "es-check es5 'dist/*.js'"
   },
   "devDependencies": {
     "@openrct2/types": "latest",
+    "es-check": "^9.9.1",
     "esbuild": "^0.25.0",
     "openrct2-mocks": "^0.1.6",
     "typescript": "^5.0.0",
